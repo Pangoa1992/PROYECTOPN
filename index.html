@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador de Imágenes - TensorFlow.js</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+
+    <!-- MobileNet -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">🔍 Clasificador IA</h1>
+            <p class="subtitle">Identifica objetos usando TensorFlow.js y MobileNet</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Camera Section -->
+            <div class="glass-card camera-section">
+                <h2>📷 Cámara en Vivo</h2>
+                <div class="camera-container">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                </div>
+                <div class="camera-controls">
+                    <button id="toggleCamera" class="btn btn-primary">
+                        <span id="cameraIcon">📹</span>
+                        <span id="cameraText">Activar Cámara</span>
+                    </button>
+                    <button id="capturePhoto" class="btn btn-secondary" disabled>
+                        <span>📸</span>
+                        Capturar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="glass-card upload-section">
+                <h2>📁 Subir Imagen</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">🖼️</div>
+                        <p>Arrastra una imagen aquí o haz clic para seleccionar</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        <button class="btn btn-outline" onclick="document.getElementById('fileInput').click()">
+                            Seleccionar Archivo
+                        </button>
+                    </div>
+                </div>
+                <img id="uploadedImage" style="display: none;" alt="Imagen subida">
+            </div>
+        </main>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="glass-card results-card">
+                <h2>🎯 Resultados</h2>
+                <div class="image-preview">
+                    <img id="resultImage" alt="Imagen analizada">
+                </div>
+                <div class="predictions" id="predictions"></div>
+                <button id="analyzeAgain" class="btn btn-primary">
+                    🔄 Analizar Nueva Imagen
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="glass-card loading-card">
+                <div class="spinner"></div>
+                <p id="loadingText">Cargando modelo de IA...</p>
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div class="status-bar">
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot"></span>
+                <span id="statusText">Inicializando...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
